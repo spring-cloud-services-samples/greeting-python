@@ -1,0 +1,20 @@
+applications:
+  - name: greeter-messages
+    random-route: true
+    memory: 64M
+    buildpack: python_buildpack
+    path: greeter-messages
+    services:
+      - greeter-service-registry
+    env:
+      PROFILES: development
+
+  - name: greeter
+    random-route: true
+    memory: 64M
+    buildpack: python_buildpack
+    path: greeter 
+    services:
+      - greeter-service-registry
+    env:
+      PROFILES: development

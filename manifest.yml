@@ -6,8 +6,6 @@ applications:
     path: greeter-messages
     services:
       - greeter-service-registry
-    env:
-      PROFILES: development
 
   - name: greeter
     random-route: true
@@ -16,5 +14,3 @@ applications:
     path: greeter 
     services:
       - greeter-service-registry
-    env:
-      PROFILES: development

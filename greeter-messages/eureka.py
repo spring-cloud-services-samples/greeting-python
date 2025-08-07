@@ -42,7 +42,7 @@ def _on_err(err_type: str, err: Exception):
     if err_type in (eureka_client.ERROR_REGISTER, eureka_client.ERROR_DISCOVER):
         eureka_client.stop()
 
-def init_client(port: int):
+def init_client():
     """
     Initializes the eureka client.
     """
@@ -63,9 +63,11 @@ def init_client(port: int):
                 instance_ip=os.getenv('CF_INSTANCE_INTERNAL_IP'),
                 instance_id=f"{env.uris[0]}:{env.app.get('instance_id') or '0'}",
                 instance_unsecure_port_enabled=True,
-                instance_port=port,
+                instance_port=80,
                 instance_secure_port_enabled=True,
-                instance_secure_port=port,
+                instance_secure_port=443,
+                vip_adr='UNKNOWN',
+                secure_vip_addr='UNKNOWN',
                 eureka_server=credentials['uri'],
                 on_error=_on_err
             )

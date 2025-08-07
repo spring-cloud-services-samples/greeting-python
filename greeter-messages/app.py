@@ -8,10 +8,8 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
-port = int(os.getenv('PORT', '8080'))
-
 try:
-    init_client(port)
+    init_client()
     logger.info("Eureka client initialized successfully")
 except Exception as e:
     logger.error(f"Failed to initialize Eureka client: {e}")
@@ -25,4 +23,5 @@ def greeting():
     return f"{salutation}, {name}!"
 
 if __name__ == '__main__':
+    port = int(os.getenv('PORT', '8080'))
     app.run(host='0.0.0.0', port=port)

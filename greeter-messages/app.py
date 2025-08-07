@@ -1,3 +1,5 @@
+"""Flask application for the greeter-messages service."""
+
 import os
 import logging
 from flask import Flask, request
@@ -11,15 +13,16 @@ app = Flask(__name__)
 try:
     init_client()
     logger.info("Eureka client initialized successfully")
-except Exception as e:
-    logger.error(f"Failed to initialize Eureka client: {e}")
+except (ValueError, ImportError, OSError) as e:
+    logger.error("Failed to initialize Eureka client: %s", e)
 
 @app.route('/greeting')
 def greeting():
+    """Handle greeting requests."""
     salutation = request.args.get('salutation', 'Hello')
     name = request.args.get('name', 'Bob')
-    
-    logger.info(f"Greeting request: salutation='{salutation}', name='{name}'")
+
+    logger.info("Greeting request: salutation='%s', name='%s'", salutation, name)
     return f"{salutation}, {name}!"
 
 if __name__ == '__main__':

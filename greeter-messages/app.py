@@ -1,10 +1,11 @@
 import os
-import asyncio
 from flask import Flask, request
-from eureka_client import EurekaServerClient
-
+from eureka import init_client
 
 app = Flask(__name__)
+
+port = int(os.getenv('PORT', '8080'))
+init_client(port)
 
 @app.route('/greeting')
 def greeting():
@@ -14,7 +15,4 @@ def greeting():
     return f"{salutation}, {name}!"
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT', '8080'))
-    eureka_client = EurekaServerClient(port)
-    asyncio.run(eureka_client.start())
     app.run(host='0.0.0.0', port=port)

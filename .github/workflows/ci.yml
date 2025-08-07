@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          pip install -r greeter-messages/requirements.txt
+          pip install -r greeter/requirements.txt
+
+      - name: Check Lint
+        run: |
+          python -m pylint greeter-messages/*.py
+          python -m pylint greeter/*.py

@@ -1,6 +1,9 @@
 import time
+import logging
 from typing import Optional
 import requests
+
+logger = logging.getLogger(__name__)
 
 class OAuth2Client:
     """OAuth 2.0 client for handling client credentials flow with token caching"""
@@ -50,10 +53,12 @@ class OAuth2Client:
             self.token_expires_at = time.time() + expires_in
 
             if not self.access_token:
-                raise ValueError("No access token received from OAuth server")
+                logger.error("No access token received")
+                raise ValueError("No access token received")
 
             return self.access_token
         except requests.exceptions.RequestException as e:
+            logger.error(f"Failed to get access token: {e}")
             raise ValueError(f"Failed to get access token: {e}") from e
 
     def get_access_token(self) -> str:

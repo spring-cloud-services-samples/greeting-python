@@ -1,5 +1,6 @@
 import os
 import urllib.request
+import logging
 from cfenv import AppEnv
 from oauth2 import OAuth2Client
 import py_eureka_client.eureka_client as eureka_client
@@ -7,6 +8,7 @@ import py_eureka_client.http_client as http_client
 from urllib.error import URLError
 from typing import Union
 
+logger = logging.getLogger(__name__)
 
 class _OAuth2HttpClient(http_client.HttpClient):
     """
@@ -36,10 +38,9 @@ class _OAuth2HttpClient(http_client.HttpClient):
         return http_client.HttpResponse(res)
 
 def _on_err(err_type: str, err: Exception):
+    logger.error(f"Eureka client error - Type: {err_type}, Error: {err}")
     if err_type in (eureka_client.ERROR_REGISTER, eureka_client.ERROR_DISCOVER):
         eureka_client.stop()
-    else:
-        print(f"{err_type}::{err}")
 
 def init_client(port: int):
     """

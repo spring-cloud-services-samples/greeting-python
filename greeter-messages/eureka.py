@@ -1,5 +1,3 @@
-"""Eureka client integration for service discovery and registration."""
-
 import os
 import urllib.request
 import logging
@@ -27,7 +25,6 @@ class _OAuth2HttpClient(http_client.HttpClient):
 
     async def urlopen(self, request: Union[str, http_client.HttpRequest] = None,
                       data: bytes = None, timeout: float = None) -> http_client.HttpResponse:
-        """Open a URL with OAuth2 authentication."""
         if isinstance(request, http_client.HttpRequest):
             req = request
         elif isinstance(request, str):
@@ -42,17 +39,15 @@ class _OAuth2HttpClient(http_client.HttpClient):
             return http_client.HttpResponse(res)
 
     def get_oauth_client(self):
-        """Get the OAuth2 client instance."""
         return self.oauth_client
 
 def _on_err(err_type: str, err: Exception):
-    """Handle Eureka client errors."""
     logger.error("Eureka client error - Type: %s, Error: %s", err_type, err)
     if err_type in (eureka_client.ERROR_REGISTER, eureka_client.ERROR_DISCOVER):
         eureka_client.stop()
 
 def init_client():
-    """Initialize the eureka client."""
+    """Initializes the eureka client."""
     env = AppEnv()
 
     service_registry = env.get_service(label="p.service-registry")

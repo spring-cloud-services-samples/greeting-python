@@ -1,5 +1,3 @@
-"""OAuth2 client for handling client credentials flow with token caching."""
-
 import time
 import logging
 from typing import Optional
@@ -11,7 +9,6 @@ class OAuth2Client:
     """OAuth 2.0 client for handling client credentials flow with token caching."""
 
     def __init__(self, client_id: str, client_secret: str, access_token_uri: str):
-        """Initialize the OAuth2 client."""
         self.client_id = client_id
         self.client_secret = client_secret
         self.access_token_uri = access_token_uri
@@ -19,7 +16,6 @@ class OAuth2Client:
         self.token_expires_at: Optional[float] = None
 
     def _is_token_expired(self, buffer_seconds: int = 30) -> bool:
-        """Check if the current token is expired or will expire soon."""
         if not self.access_token or not self.token_expires_at:
             return True
 
@@ -27,7 +23,6 @@ class OAuth2Client:
         return time.time() >= (self.token_expires_at - buffer_seconds)
 
     def _request_new_token(self) -> str:
-        """Request a new access token from the OAuth server."""
         # Prepare token request
         token_data = {
             'grant_type': 'client_credentials',
@@ -65,14 +60,9 @@ class OAuth2Client:
             raise ValueError(f"Failed to get access token: {e}") from e
 
     def get_access_token(self) -> str:
-        """Get OAuth 2.0 access token using client credentials flow."""
+        """Gets OAuth 2.0 access token using client credentials flow."""
         # Check if we have a valid cached token
         if not self._is_token_expired():
             return self.access_token
         # Token is expired or doesn't exist, get a new one
         return self._request_new_token()
-
-    def clear_cache(self) -> None:
-        """Clear the cached token."""
-        self.access_token = None
-        self.token_expires_at = None

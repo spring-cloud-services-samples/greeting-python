@@ -1,5 +1,3 @@
-"""Flask application for the greeter service."""
-
 import os
 import logging
 from flask import Flask, request
@@ -18,7 +16,6 @@ except (ValueError, ImportError, OSError) as e:
 
 @app.route('/hello')
 def hello():
-    """Handle hello requests by calling the greeter-messages service."""
     salutation = request.args.get('salutation', 'Hello')
     name = request.args.get('name', 'Bob')
 

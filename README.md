@@ -1,8 +1,8 @@
-# Service Registry Node.js sample
+# Service Registry Python sample
 
-![CI](https://github.com/spring-cloud-services-samples/greeting-nodejs/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/spring-cloud-services-samples/greeting-python/actions/workflows/ci.yml/badge.svg)
 
-Sample Node.js application demonstrating the use of Service Registry in Tanzu Platform for Cloud Foundry.
+Sample Python application demonstrating the use of Service Registry in Tanzu Platform for Cloud Foundry.
 
 For information on the Service Registry product in Tanzu Platform for Cloud Foundry, please [see the documentation](https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/spring-cloud-services-for-cloud-foundry/3-3/scs-tanzu/service-registry-index.html).
 
@@ -17,19 +17,19 @@ For information on the Service Registry product in Tanzu Platform for Cloud Foun
 - Install dependencies
 
 ```
- npm install
+# geeter-messages app
+pip install -r greeter-messages/requirements.txt
+
+# greeter app
+pip install -r greeter/requirements.txt
 ```
 
-- Push the `greeter-messages` application:
+- Push applications:
 
 ```
- cd packages/greeter-messages && cf push
-```
-
-- Push the `greeter` application:
-
-```
- cd packages/greeter && cf push
+ cf push
+# or push specific app
+cf push greeter-messages
 ```
 
 ## Trying It Out
